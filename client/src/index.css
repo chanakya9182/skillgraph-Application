@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #020617; /* slate-950 */
+  color: #f8fafc; /* slate-50 */
+}
+
+/* Custom scrollbars for a premium dashboard feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* slate-800 */
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155; /* slate-700 */
+}
+
+/* React Flow styling fixes for dark mode */
+.react-flow__background {
+  background-color: #020617 !important;
+}
+.react-flow__node {
+  border-radius: 8px !important;
+  font-family: inherit !important;
+}
+.react-flow__edge-path {
+  stroke: #475569 !important; /* slate-600 */
+  stroke-width: 2px !important;
+}
+.react-flow__controls-button {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+  fill: #f1f5f9 !important;
+}
+.react-flow__controls-button:hover {
+  background-color: #334155 !important;
+}
+.react-flow__minimap {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+}

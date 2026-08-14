@@ -1,0 +1,30 @@
+{
+  "name": "skillgraph-server",
+  "version": "1.0.0",
+  "description": "SkillGraph Backend Service",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --watch src -e ts --exec tsx src/server.ts",
+    "seed": "tsx src/scripts/seed.ts",
+    "test:db": "tsx src/scripts/testConnection.ts",
+    "test:api": "tsx src/scripts/testApiEndpoints.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "neo4j-driver": "^5.28.3",
+    "skillgraph-workspace": "file:..",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.24",
+    "nodemon": "^3.1.0",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3"
+  }
+}
