@@ -1,8 +1,8 @@
 # SkillGraph — Career & Skill Intelligence Platform
 
-SkillGraph is a production-quality, full-stack career intelligence platform designed to showcase the capabilities of a graph database. The application links professionals (People), Skills, Target Job Roles, Companies, and Industries to offer multi-hop path recommendations and skill-gap analyses.
+SkillGraph is a full-stack demonstration project for exploring graph-based career and skill relationships. It models professionals, skills, target job roles, companies, and industries to support career matching, skill-gap exploration, similar-professional discovery, and multi-hop career-path queries.
 
-By querying relationships mapped in **CognoDB Cloud** using **openCypher over Bolt protocol** (through the official Neo4j JavaScript driver), SkillGraph provides immediate answers to multi-layered career path questions that would require extensive recursive joins in a traditional relational database.
+The backend connects to **CognoDB Cloud** through the Neo4j JavaScript driver and runs **openCypher** queries over the Bolt protocol. The project demonstrates how a graph model can represent and query connected career data.
 
 ---
 
@@ -59,8 +59,8 @@ graph TD
 
 A core challenge in Career Intelligence is finding path-dependencies. For example, answering: *"I know Java, what backend roles can I transition to by learning one related skill?"*
 
-- **Relational Databases (SQL)**: This query requires joining the `People` table to `HasSkill`, then to `Skills`, then to a `SkillRelations` table, then back to `Skills` for the target skill, then to `RoleRequirements`, and finally to `Roles`. This is a **5-way table join**. As tables scale, the combinations explode, causing query performance to degrade exponentially.
-- **Graph Databases (openCypher)**: Graphs utilize **index-free adjacency**. Instead of looking up indexes or scanning tables, the database engine traverses memory-resident pointers (relationships) directly from one node to another. Multi-hop queries (e.g., 3 or 4 degrees of separation) execute in constant time, regardless of database size.
+- **Relational Databases (SQL)**: A multi-hop career query can require joining several tables that represent people, skills, skill relationships, role requirements, and roles. Relational databases handle many workloads extremely well; the number and cost of joins depend on the schema, indexes, query plan, and data volume.
+- **Graph Databases (openCypher)**: A graph model represents entities as nodes and their connections as relationships. Queries can express multi-hop traversals directly, which can be a natural fit when relationship paths are central to the use case. Actual query performance still depends on the graph engine, indexes, data model, query plan, and size of the graph.
 
 > Note: Graph databases are not a general replacement for SQL databases. Relational databases remain superior for high-volume tabular write transactions, accounting ledgers, and queries that require bulk aggregations across entire entities. SkillGraph uses a graph database specifically because relationships and multi-hop paths are the primary focus.
 
@@ -238,12 +238,6 @@ Run `npm run build` inside `/client` to generate the static files under `client/
 
 ---
 
-## 12. Screenshots & Media
+## 12. Screenshots & Demo
 
-### Interactive Graph Rendering
-![Interactive Graph Nodes UI Placeholder](https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200)
-
-*Interactive React Flow Network retrieved from CognoDB*
-
-### Demo Video
-[![SkillGraph Demo Walkthrough Placeholder](https://img.youtube.com/vi/dQw4w9WgXcQ/0.jpg)](https://www.youtube.com)
+Screenshots and a walkthrough video can be added here after capturing the actual running application. No placeholder image or demo link is included.
